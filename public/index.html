@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excel AI Agent</title>
+    <meta
+      name="description"
+      content="Ask questions about a spreadsheet in plain English, answered by Claude."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>📊 Excel AI Agent</h1>
+        <p class="subtitle">
+          Ask questions in plain English about the spreadsheet loaded on the
+          server. Answers are grounded in the data — nothing is made up.
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="data-heading">
+        <h2 id="data-heading">Available data</h2>
+        <div id="sheets" class="sheets">
+          <p class="muted">Loading sheet info…</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ask-heading">
+        <h2 id="ask-heading">Ask a question</h2>
+        <div id="examples" class="examples" aria-label="Example questions"></div>
+        <form id="ask-form" autocomplete="off">
+          <textarea
+            id="question"
+            name="question"
+            rows="3"
+            placeholder="e.g. Which region had the highest revenue?"
+            required
+          ></textarea>
+          <div class="form-row">
+            <span class="hint">Press ⌘/Ctrl + Enter to submit</span>
+            <button id="submit-btn" type="submit">Ask</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel answer-panel" aria-labelledby="answer-heading">
+        <h2 id="answer-heading">Answer</h2>
+        <div id="answer" class="answer" aria-live="polite">
+          Your answer will appear here.
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Built with TypeScript · Vercel serverless functions · the Claude API.
+          Swap <code>data/data.xlsx</code> to use your own spreadsheet.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

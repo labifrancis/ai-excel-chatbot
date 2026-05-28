@@ -1,0 +1,22 @@
+{
+  "name": "excel-ai-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web AI agent that answers questions about a backend Excel sheet using the Claude API.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.frontend.json",
+    "generate:sample": "node scripts/generate-sample.mjs",
+    "dev": "vercel dev",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.100.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "@vercel/node": "^5.1.0",
+    "typescript": "^5.6.3"
+  }
+}
